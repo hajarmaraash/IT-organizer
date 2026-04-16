@@ -1,0 +1,52 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITDutiesOrganizer.ManageDevicesPage"
+             Title="Manage Devices"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15" VerticalOptions="Center">
+                <Button Grid.Column="0" Text="Home" BackgroundColor="#673AB7" TextColor="White"
+                        FontAttributes="Bold" HeightRequest="45" WidthRequest="90"
+                        CornerRadius="22" Clicked="OnBackClicked" />
+                <Label Grid.Column="1" Text="Device Inventory" FontSize="24"
+                       FontAttributes="Bold" TextColor="#673AB7" VerticalOptions="Center" />
+            </Grid>
+
+            <Border StrokeThickness="1" Stroke="#673AB7" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Entry x:Name="deviceNameEntry" Placeholder="Device Name (e.g., Dell Optiplex 01)" />
+                    <Entry x:Name="deviceTypeEntry" Placeholder="Type (e.g., Printer, PC, Server)" />
+                    <Button Text="Register Device" BackgroundColor="#673AB7" Clicked="OnAddDeviceClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Current Inventory" FontSize="20" FontAttributes="Bold" Margin="0,10,0,0" />
+
+            <CollectionView x:Name="devicesList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeThickness="1" Padding="12" Margin="0,5">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" />
+                                    <Label Text="{Binding Type}" FontSize="14" TextColor="Gray" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1" 
+                                        Text="{Binding Status}" 
+                                        BackgroundColor="{Binding StatusColor}"
+                                        TextColor="White"
+                                        WidthRequest="100"
+                                        Clicked="OnStatusToggleClicked" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

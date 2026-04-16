@@ -1,0 +1,26 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITDutiesOrganizer.MainPage"
+             Title="Home">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="IT Duties Organizer"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Manage Duties"
+                    Clicked="OnDutiesClicked" />
+
+            <Button Text="Manage Issues"
+                    Clicked="OnIssuesClicked" />
+
+            <Button Text="Manage Devices" 
+                       BackgroundColor="#673AB7" 
+                          Clicked="OnManageDevicesClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
